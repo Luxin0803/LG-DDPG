@@ -49,7 +49,7 @@ LLM_DDPG/
 └── score.py                        # 从已有汇总 CSV 中计算指标
 ```
 
-目录中还保留了 `agent_dqn.py`、`grid_model.py`、`Agent_Supervised.py` 和 `GAN_networks.py` 等历史脚本，它们并非 LG-DDPG 主程序入口。部分辅助脚本使用 PaddlePaddle 等依赖，主控制器采用 PyTorch。
+部分辅助脚本使用 PaddlePaddle 等依赖，主控制器采用 PyTorch。
 
 ## 3. 运行环境与依赖
 
@@ -102,7 +102,6 @@ ldd example.so
 - **电网信息：** `grid_schema.json` 和 `model_jm/SG126.model`。
 - **Actor 初始化权重：** `best_model_10/pre_training_actor-3000/train_model_p_all_10.pth`。
 - **Critic 初始化权重：** `best_model_10/pre_training_critic-1000/train_model_r_all_10.pth`。
-- **其他预训练记录：** `pre_training_actor-5000`、`pre_training_critic-100`、`pre_training_critic-100_2` 等目录。
 
 模型加载时，程序会优先查找 `best_model_10/<exp_name>/` 下的 `actor_best_10.pth` 和 `critic_best_10.pth`；对应文件不存在时，分别使用上述预训练权重。现有 `best_model_10` 目录主要保留预训练记录，并未包含论文所有对比、消融实验的完整最终权重与日志。
 
@@ -125,8 +124,6 @@ export OPENAI_API_BASE="https://your-compatible-provider.example/v1"
 export OPENAI_MODEL="your-provider-model-id"
 # OPENAI_API_KEY 请在本地终端或服务配置中私下设置。
 ```
-
-当前辅助模块的默认模型为 `gpt-5-mini-2025-08-07`，请求参数为 `temperature=0.1`、`max_tokens=1000`。研究的实验描述使用 GPT-4o-mini，因此重建实验时应明确指定目标模型。同时，应确认所选模型和服务支持代码中的请求参数。
 
 ## 6. 程序入口与输出
 
